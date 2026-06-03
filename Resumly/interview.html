@@ -1,0 +1,1172 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Interview Preparation - Resumly</title>  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar Styles - IMPROVED ALIGNMENT */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 4%;
+            background: linear-gradient(90deg, #1b1542 0%, #302a82 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 35px;
+            width: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-left: 1.2rem; /* Reduced spacing between nav items */
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.4rem 0.8rem; /* Reduced padding */
+            border-radius: 20px;
+            font-size: 0.95rem; /* Slightly smaller font */
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        /* IMPROVED AUTH BUTTONS */
+        .auth-buttons {
+            display: flex;
+            gap: 10px; /* Reduced gap */
+        }
+
+        .sign-in-btn, .sign-up-btn {
+            padding: 6px 16px; /* Reduced padding */
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem; /* Smaller font size */
+        }
+
+        .sign-in-btn {
+            background-color: transparent;
+            border: 1.5px solid white; /* Thinner border */
+            color: white;
+        }
+
+        .sign-up-btn {
+            background-color: white;
+            border: 1.5px solid white; /* Thinner border */
+            color: #4776E6;
+        }
+
+        .sign-in-btn:hover, .sign-up-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #172952 0%, #241142 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem; /* Reduced padding */
+            margin-top: 3rem;
+        }
+
+        /* Interview Page Styles */
+        /* Header Styles */
+        .interview-header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 4rem 5%;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .interview-header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .interview-header-content p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .interview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #1a237e;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-header h2 i {
+            margin-right: 0.8rem;
+            color: #3f51b5;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Skills Assessment Section */
+        .skills-assessment {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .assessment-box {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .upload-resume {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .upload-resume i {
+            font-size: 3rem;
+            color: #3f51b5;
+            margin-bottom: 1rem;
+        }
+
+        .upload-resume h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .upload-resume p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .upload-btn, .connect-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem 1rem;
+            border: none;
+        }
+
+        .upload-btn {
+            background: #3f51b5;
+            color: white;
+        }
+
+        .connect-btn {
+            background: transparent;
+            border: 1px solid #3f51b5;
+            color: #3f51b5;
+        }
+
+        .upload-btn:hover, .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-results h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .skills-chart {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .skill-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #3f51b5, #7986cb);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            padding-left: 1rem;
+            color: white;
+            font-weight: 500;
+            position: relative;
+        }
+
+        /* Interview Modules */
+        .interview-modules {
+            margin-bottom: 4rem;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card.featured {
+            border: 2px solid #3f51b5;
+            transform: scale(1.05);
+        }
+
+        .module-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #3f51b5;
+            color: white;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            transform: rotate(45deg);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3f51b5 0%, #7986cb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .module-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .module-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .module-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .module-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-features span {
+            background: #f0f4ff;
+            color: #3f51b5;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 0.3rem;
+        }
+
+        .start-module-btn {
+            background: linear-gradient(90deg, #3f51b5 0%, #7986cb 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .start-module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* AI Coach Section */
+        .ai-coach-section {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-coach-container {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ai-chat-interface {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+        }
+
+        .ai-message {
+            justify-content: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            background: #3f51b5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .message-avatar i {
+            color: white;
+        }
+
+        .message-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            max-width: 70%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-message .message-content {
+            background: #3f51b5;
+            color: white;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            margin-right: 0.5rem;
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            background: #3f51b5;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: #283593;
+        }
+
+        .ai-coach-features {
+            padding: 1.5rem;
+        }
+
+        .ai-coach-features h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .ai-coach-features ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .ai-coach-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .ai-coach-features li i {
+            color: #4caf50;
+            margin-right: 0.8rem;
+        }
+
+        .coach-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .voice-mode-btn, .save-chat-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-mode-btn {
+            background: #3f51b5;
+            color: white;
+        }
+
+        .save-chat-btn {
+            background: transparent;
+            border: 1px solid #3f51b5;
+            color: #3f51b5;
+        }
+
+        .voice-mode-btn i, .save-chat-btn i {
+            margin-right: 0.5rem;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            margin-bottom: 4rem;
+        }
+
+        .analytics-dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .analytics-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .analytics-card h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .analytics-chart img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .improvement-areas {
+            list-style: none;
+        }
+
+        .improvement-areas li {
+            margin-bottom: 1.5rem;
+        }
+
+        .area-name {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3f51b5 0%, #7986cb 100%);
+        }
+
+        .sessions-summary {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .session-stat {
+            flex: 1;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3f51b5;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .recommendations {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendations li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendations li i {
+            color: #3f51b5;
+            margin-right: 0.8rem;
+        }
+
+        .view-detailed-btn {
+            background: transparent;
+            border: 1px solid #3f51b5;
+            color: #3f51b5;
+            padding: 0.8rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .view-detailed-btn:hover {
+            background: #f0f4ff;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            margin-bottom: 4rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3f51b5 0%, #7986cb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+        }
+
+        .resource-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .resource-card h3 {
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .resource-card p {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: #3f51b5;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: #283593;
+            text-decoration: underline;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonials-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 3px solid #3f51b5;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+            color: #333;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #3f51b5;
+            transform: scale(1.3);
+        }
+
+        /* Call to Action */
+        .interview-cta {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .interview-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .interview-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .primary-cta-btn, .secondary-cta-btn {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .primary-cta-btn {
+            background: white;
+            color: #1a237e;
+        }
+
+        .secondary-cta-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .primary-cta-btn:hover, .secondary-cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .ai-coach-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .analytics-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 0.8rem;
+            }
+            
+            .logo {
+                margin-bottom: 0.8rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-top: 0.8rem;
+            }
+            
+            .nav-links li {
+                margin: 0.3rem 0.5rem;
+            }
+            
+            .assessment-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .interview-header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .auth-buttons {
+                margin-top: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.3rem;
+            }
+            
+            .interview-header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .module-card {
+                padding: 1.5rem;
+            }
+            
+            .testimonial {
+                padding: 1.5rem;
+            }
+            
+            .interview-cta {
+                padding: 2rem 1rem;
+            }
+            
+            .auth-buttons {
+                flex-direction: row;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .sign-in-btn, .sign-up-btn {
+                padding: 5px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>  
+
+<body>  
+    <nav class="navbar">  
+        <div class="logo">  
+            <img src="https://www.resumerpro.com/images/10.svg" alt="Resumly Logo">  
+            Resumly  
+        </div>  
+        <ul class="nav-links">  
+            <li><a href="index.html">Home</a></li>  
+            <li><a href="templates.html">Templates</a></li>  
+            <li><a href="builder.html">Build Resume</a></li>  
+            <li><a href="jobs.html">Job Vacancies</a></li>
+            <li><a href="interview.html" class="active">Interview</a></li>
+            <li><a href="about.html">About</a></li>  
+            <li><a href="contact.html">Contact</a></li>  
+        </ul>
+        <div class="auth-buttons">
+            <button class="sign-in-btn">Sign In</button>
+            <button class="sign-up-btn">Sign Up</button>
+        </div>
+    </nav>  
+    
+    <header class="interview-header">
+        <div class="interview-header-content">
+            <h1>AI-Powered Interview Preparation</h1>
+            <p>Master your interviews with personalized AI coaching tailored to your skills and target roles</p>
+        </div>
+    </header>
+
+    <main class="interview-container">
+        <!-- Skills Assessment Section -->
+        <section class="skills-assessment">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Skills Assessment</h2>
+                <p>Let our AI analyze your resume and identify your key skills for targeted interview preparation</p>
+            </div>
+            <div class="assessment-box">
+                <div class="upload-resume">
+                    <i class="fas fa-file-upload"></i>
+                    <h3>Upload Your Resume</h3>
+                    <p>Or connect to your Resumly profile</p>
+                    <button class="upload-btn">Upload Resume</button>
+                    <button class="connect-btn">Connect Profile</button>
+                </div>
+                <div class="skills-results">
+                    <h3>Your Top Skills</h3>
+                    <div class="skills-chart">
+                        <!-- Skills chart will be dynamically generated -->
+                        <div class="placeholder-chart">
+                            <div class="skill-bar" style="width: 90%"><span>JavaScript</span></div>
+                            <div class="skill-bar" style="width: 85%"><span>React</span></div>
+                            <div class="skill-bar" style="width: 75%"><span>Node.js</span></div>
+                            <div class="skill-bar" style="width: 80%"><span>UI/UX Design</span></div>
+                            <div class="skill-bar" style="width: 70%"><span>Project Management</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Preparation Modules -->
+        <section class="interview-modules">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Interview Preparation Modules</h2>
+                <p>Comprehensive training modules to prepare you for every aspect of the interview process</p>
+            </div>
+            
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Aptitude Training</h3>
+                    <p>Practice numerical, logical, and verbal reasoning with AI-generated questions based on your job role</p>
+                    <div class="module-features">
+                        <span>500+ Questions</span>
+                        <span>Timed Tests</span>
+                        <span>Performance Analytics</span>
+                    </div>
+                    <button class="start-module-btn">Start Training</button>
+                </div>
+                
+                <div class="module-card featured">
+                    <div class="module-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>AI Mock Interviews</h3>
+                    <p>Practice with our AI interviewer that adapts questions based on your resume and target position</p>
+                    <div class="module-features">
+                        <span>Video Interviews</span>
+                        <span>Real-time Feedback</span>
+                        <span>Body Language Analysis</span>
+                    </div>
+                    <button class="start-module-btn">Start Mock Interview</button>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Technical Interviews</h3>
+                    <p>Practice coding challenges, system design, and technical questions specific to your field</p>
+                    <div class="module-features">
+                        <span>Live Coding Environment</span>
+                        <span>Industry-specific Questions</span>
+                        <span>Solution Explanations</span>
+                    </div>
+                    <button class="start-module-btn">Start Tech Practice</button>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Behavioral Questions</h3>
+                    <p>Master the STAR method with AI-guided practice for common behavioral questions</p>
+                    <div class="module-features">
+                        <span>Personalized Scenarios</span>
+                        <span>Response Evaluation</span>
+                        <span>Improvement Tips</span>
+                    </div>
+                    <button class="start-module-btn">Start Practice</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Interview Coach -->
+        <section class="ai-coach-section">
+            <div class="section-header">
+                <h2><i class="fas fa-robot"></i> AI Interview Coach</h2>
+                <p>Your personal AI assistant to help you prepare for interviews 24/7</p>
+            </div>
+            
+            <div class="ai-coach-container">
+                <div class="ai-chat-interface">
+                    <div class="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AI Interview Coach. How can I help you prepare for your upcoming interviews?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Ask anything about interview preparation...">
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <div class="ai-coach-features">
+                    <h3>What Your AI Coach Can Do:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Answer questions about interview techniques</li>
+                        <li><i class="fas fa-check-circle"></i> Provide industry-specific interview tips</li>
+                        <li><i class="fas fa-check-circle"></i> Review and improve your answers</li>
+                        <li><i class="fas fa-check-circle"></i> Suggest questions to ask interviewers</li>
+                        <li><i class="fas fa-check-circle"></i> Help with salary negotiation strategies</li>
+                    </ul>
+                    <div class="coach-actions">
+                        <button class="voice-mode-btn"><i class="fas fa-microphone"></i> Voice Mode</button>
+                        <button class="save-chat-btn"><i class="fas fa-save"></i> Save Chat</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="section-header">
+                <h2><i class="fas fa-quote-left"></i> Success Stories</h2>
+                <p>See how our AI interview preparation has helped others land their dream jobs</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The AI mock interviews were incredibly realistic. After practicing for two weeks, I felt so confident during my actual interview at Google. I got the job!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Software Engineer at Google</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="interview-cta">
+            <h2>Ready to Ace Your Next Interview?</h2>
+            <p>Start preparing today with our AI-powered interview tools</p>
+            <div class="cta-buttons">
+                <a href="#" class="primary-cta-btn">Start Free Trial</a>
+                <a href="#" class="secondary-cta-btn">View Pricing Plans</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>  
+        <p>&copy; 2024 Resumly. All rights reserved.</p>  
+    </footer>  
+    
+    <script src="navigation.js"></script>
+    <script src="interview.js"></script>
+</body>  
+</html>
+
+    

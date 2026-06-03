@@ -1,0 +1,977 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Job Matches - Resumly</title>  
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar Styles - IMPROVED ALIGNMENT */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 4%;
+            background: linear-gradient(90deg, #1b1542 0%, #302a82 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 35px;
+            width: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-left: 1.2rem; /* Reduced spacing between nav items */
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.4rem 0.8rem; /* Reduced padding */
+            border-radius: 20px;
+            font-size: 0.95rem; /* Slightly smaller font */
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        /* IMPROVED AUTH BUTTONS */
+        .auth-buttons {
+            display: flex;
+            gap: 10px; /* Reduced gap */
+        }
+
+        .sign-in-btn, .sign-up-btn {
+            padding: 6px 16px; /* Reduced padding */
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem; /* Smaller font size */
+        }
+
+        .sign-in-btn {
+            background-color: transparent;
+            border: 1.5px solid white; /* Thinner border */
+            color: white;
+        }
+
+        .sign-up-btn {
+            background-color: white;
+            border: 1.5px solid white; /* Thinner border */
+            color: #4776E6;
+        }
+
+        .sign-in-btn:hover, .sign-up-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #172952 0%, #241142 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem; /* Reduced padding */
+            margin-top: 3rem;
+        }
+
+        /* Job Vacancies Page Styles */
+        .jobs-header {
+            background: linear-gradient(135deg, #22144a 0%, #1c0f49 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 3rem;
+        }
+        
+        .jobs-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .jobs-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-btn {
+            background: linear-gradient(90deg, #161c48 0%, #3b26b2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .jobs-container {
+            padding: 0 5% 3rem;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .resume-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resume-summary h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #161c48;
+        }
+        
+        .resume-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .resume-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .resume-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: #f5f5f5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        
+        .skill-tag.missing {
+            background: #fff0f0;
+            color: #e74c3c;
+            border: 1px dashed #e74c3c;
+        }
+        
+        .edit-resume-btn {
+            background: linear-gradient(90deg, #161c48 0%, #3b26b2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .edit-resume-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .filters-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filters-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #161c48;
+        }
+        
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #3b26b2;
+        }
+        
+        .filter-option label {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .clear-filters {
+            background: none;
+            border: 1px solid #3b26b2;
+            color: #3b26b2;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .clear-filters:hover {
+            background: #f5f5f5;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #161c48;
+        }
+        
+        .view-all {
+            color: #3b26b2;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .view-all:hover {
+            text-decoration: underline;
+        }
+        
+        .match-percentage {
+            background: linear-gradient(90deg, #161c48 0%, #3b26b2 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+        
+        .high-match {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+        }
+        
+        .medium-match {
+            background: linear-gradient(90deg, #f39c12, #e67e22);
+        }
+        
+        .jobs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+            position: relative;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .job-card.recommended {
+            border-left: 4px solid #3b26b2;
+        }
+        
+        .company-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+        
+        .job-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #161c48;
+        }
+        
+        .company-name {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 0.8rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .job-meta-item {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .job-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .job-tag {
+            background: #f5f5f5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        
+        .job-tag.match {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .job-tag.missing {
+            background: #fff0f0;
+            color: #e74c3c;
+            border: 1px dashed #e74c3c;
+        }
+        
+        .job-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .apply-btn {
+            background: linear-gradient(90deg, #161c48 0%, #3b26b2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .save-job {
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .save-job:hover {
+            color: #3b26b2;
+        }
+        
+        .courses-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .course-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-image {
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+        
+        .course-content {
+            padding: 1.2rem;
+        }
+        
+        .course-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .course-provider {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .course-provider img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #f39c12;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .course-price {
+            font-weight: 600;
+            color: #3b26b2;
+        }
+        
+        .course-link {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            background: linear-gradient(90deg, #161c48 0%, #3b26b2 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            border-radius: 0 0 10px 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .course-link:hover {
+            background: linear-gradient(90deg, #3b26b2 0%, #161c48 100%);
+        }
+        
+        @media (max-width: 992px) {
+            .jobs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .job-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .company-logo {
+                margin: 0 auto;
+            }
+            
+            .job-meta {
+                justify-content: center;
+            }
+            
+            .job-tags {
+                justify-content: center;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>  
+<body>  
+    <nav class="navbar">  
+        <div class="logo">  
+            <img src="https://www.resumerpro.com/images/10.svg" alt="Resumly Logo">  
+            Resumly  
+        </div>  
+        <ul class="nav-links">  
+            <li><a href="index.html">Home</a></li>  
+            <li><a href="templates.html">Templates</a></li>  
+            <li><a href="builder.html">Build Resume</a></li>  
+            <li><a href="jobs.html"class="active">Job Vacancies</a></li>
+            <li><a href="interview.html">Interview</a></li>
+            <li><a href="about.html">About</a></li>  
+            <li><a href="contact.html">Contact</a></li>  
+        </ul>
+        <div class="auth-buttons">
+            <button class="sign-in-btn">Sign In</button>
+            <button class="sign-up-btn">Sign Up</button>
+        </div>
+    </nav>  
+
+    <div class="jobs-header">
+        <h1>Your Personalized Job Matches</h1>
+        <p>We've analyzed your resume and found jobs that match your skills and experience</p>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Job title, keywords, or company">
+            <button class="search-btn">Search Jobs</button>
+        </div>
+    </div>
+
+    <div class="jobs-container">
+        <div class="sidebar">
+            <div class="resume-summary">
+                <h2>Your Resume</h2>
+                
+                <div class="resume-info">
+                    <h3>John Smith</h3>
+                    <p>Frontend Developer</p>
+                    <p>5 years of experience</p>
+                </div>
+                
+                <div class="resume-info">
+                    <h3>Your Skills</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">Git</span>
+                    </div>
+                </div>
+                
+                <div class="resume-info">
+                    <h3>Missing Skills for Top Jobs</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag missing">TypeScript</span>
+                        <span class="skill-tag missing">Next.js</span>
+                        <span class="skill-tag missing">GraphQL</span>
+                    </div>
+                </div>
+                
+                <a href="builder.html" class="edit-resume-btn">Edit Your Resume</a>
+            </div>
+            
+            <div class="filters-section">
+                <h2>Filters</h2>
+                
+                <div class="filter-group">
+                    <h3>Job Type</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="full-time" name="job-type" value="full-time" checked>
+                            <label for="full-time">Full-time</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="part-time" name="job-type" value="part-time">
+                            <label for="part-time">Part-time</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="contract" name="job-type" value="contract">
+                            <label for="contract">Contract</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="remote" name="job-type" value="remote" checked>
+                            <label for="remote">Remote</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Experience Level</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="entry" name="experience" value="entry">
+                            <label for="entry">Entry Level</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="mid" name="experience" value="mid" checked>
+                            <label for="mid">Mid Level</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="senior" name="experience" value="senior">
+                            <label for="senior">Senior Level</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Match Percentage</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="match90" name="match" value="90" checked>
+                            <label for="match90">90%+ Match</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="match80" name="match" value="80" checked>
+                            <label for="match80">80%+ Match</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="match70" name="match" value="70">
+                            <label for="match70">70%+ Match</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="clear-filters">Clear All Filters</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="jobs-list">
+                <div class="section-header">
+                    <h2>Best Matches for Your Resume</h2>
+                    <a href="#" class="view-all">View All <span>→</span></a>
+                </div>
+                
+                <div class="job-card recommended">
+                    <img src="https://logo.clearbit.com/google.com" alt="Google" class="company-logo">
+                    
+                    <div class="job-details">
+                        <h3>Senior Frontend Developer <span class="match-percentage high-match">95% Match</span></h3>
+                        <div class="company-name">Google</div>
+                        
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <span>📍</span> Mountain View, CA (Remote)
+                            </div>
+                            <div class="job-meta-item">
+                                <span>💰</span> $120k - $150k
+                            </div>
+                            <div class="job-meta-item">
+                                <span>⏱️</span> Full-time
+                            </div>
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag match">React</span>
+                            <span class="job-tag match">JavaScript</span>
+                            <span class="job-tag match">CSS</span>
+                            <span class="job-tag missing">TypeScript</span>
+                        </div>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply Now</button>
+                        <button class="save-job">♡</button>
+                    </div>
+                </div>
+                
+                <div class="job-card recommended">
+                    <img src="https://logo.clearbit.com/microsoft.com" alt="Microsoft" class="company-logo">
+                    
+                    <div class="job-details">
+                        <h3>Frontend Engineer <span class="match-percentage high-match">90% Match</span></h3>
+                        <div class="company-name">Microsoft</div>
+                        
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <span>📍</span> Seattle, WA (Remote)
+                            </div>
+                            <div class="job-meta-item">
+                                <span>💰</span> $110k - $140k
+                            </div>
+                            <div class="job-meta-item">
+                                <span>⏱️</span> Full-time
+                            </div>
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag match">JavaScript</span>
+                            <span class="job-tag match">React</span>
+                            <span class="job-tag match">HTML</span>
+                            <span class="job-tag missing">TypeScript</span>
+                        </div>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply Now</button>
+                        <button class="save-job">♡</button>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <img src="https://logo.clearbit.com/amazon.com" alt="Amazon" class="company-logo">
+                    
+                    <div class="job-details">
+                        <h3>UI Developer <span class="match-percentage medium-match">85% Match</span></h3>
+                        <div class="company-name">Amazon</div>
+                        
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <span>📍</span> New York, NY (Hybrid)
+                            </div>
+                            <div class="job-meta-item">
+                                <span>💰</span> $100k - $130k
+                            </div>
+                            <div class="job-meta-item">
+                                <span>⏱️</span> Full-time
+                            </div>
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag match">JavaScript</span>
+                            <span class="job-tag match">CSS</span>
+                            <span class="job-tag match">HTML</span>
+                            <span class="job-tag missing">AWS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <button class="apply-btn">Apply Now</button>
+                        <button class="save-job">♡</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="courses-section">
+                <div class="section-header">
+                    <h2>Recommended Courses for Missing Skills</h2>
+                    <a href="#" class="view-all">View All <span>→</span></a>
+                </div>
+                
+                <div class="courses-list">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://img-c.udemycdn.com/course/750x422/4378126_2a9c_5.jpg" alt="TypeScript Course">
+                        </div>
+                        <div class="course-content">
+                            <h3>TypeScript for JavaScript Developers</h3>
+                            <div class="course-provider">
+                                <img src="https://logo.clearbit.com/udemy.com" alt="Udemy">
+                                Udemy
+                            </div>
+                            <p>Learn TypeScript from scratch and enhance your JavaScript skills with static typing.</p>
+                            <div class="course-details">
+                                <div class="course-rating">★★★★★ 4.8</div>
+                                <div class="course-price">$19.99</div>
+                            </div>
+                        </div>
+                        <a href="#" class="course-link">View Course</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://img-c.udemycdn.com/course/750x422/3873464_403c.jpg" alt="Next.js Course">
+                        </div>
+                        <div class="course-content">
+                            <h3>Next.js & React - The Complete Guide</h3>
+                            <div class="course-provider">
+                                <img src="https://logo.clearbit.com/udemy.com" alt="Udemy">
+                                Udemy
+                            </div>
+                            <p>Master Next.js and build production-ready, full-stack React applications.</p>
+                            <div class="course-details">
+                                <div class="course-rating">★★★★★ 4.7</div>
+                                <div class="course-price">$24.99</div>
+                            </div>
+                        </div>
+                        <a href="#" class="course-link">View Course</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://img-c.udemycdn.com/course/750x422/1427564_5a1a_3.jpg" alt="GraphQL Course">
+                        </div>
+                        <div class="course-content">
+                            <h3>GraphQL with React: The Complete Developers Guide</h3>
+                            <div class="course-provider">
+                                <img src="https://logo.clearbit.com/udemy.com" alt="Udemy">
+                                Udemy
+                            </div>
+                            <p>Learn and master GraphQL to build modern APIs for your React applications.</p>
+                            <div class="course-details">
+                                <div class="course-rating">★★★★☆ 4.5</div>
+                                <div class="course-price">$21.99</div>
+                            </div>
+                        </div>
+                        <a href="#" class="course-link">View Course</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>  
+        <p>&copy; 2024 Resumly. All rights reserved.</p>  
+    </footer>  
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            const jobCards = document.querySelectorAll('.job-card');
+            
+            searchBtn.addEventListener('click', function() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                
+                if (!searchTerm) {
+                    // If search is empty, show all jobs
+                    jobCards.forEach(card => {
+                        card.style.display = 'grid';
+                    });
+                    return;
+                }
+                
+                // Filter jobs based on search term
+                jobCards.forEach(card => {
+                    const jobTitle = card.querySelector('h3').textContent.toLowerCase();
+                    const companyName = card.querySelector('.company-name').textContent.toLowerCase();
+                    const jobTags = Array.from(card.querySelectorAll('.job-tag')).map(tag => tag.textContent.toLowerCase());
